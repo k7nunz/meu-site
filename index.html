@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pergunta</title>
+    <style>
+        .etapa-final-2 {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 60px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        .etapa-final-texto {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 60px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        .etapa-ok {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 60px;
+        }
+        .etapa-ok img {
+            max-width: 180px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .btn-nao-movel {
+            position: absolute;
+            transition: top 0.2s, left 0.2s;
+        }
+            .msg-nao {
+                margin-top: 20px;
+                color: #d00;
+                font-size: 1.2rem;
+                font-weight: bold;
+                display: none;
+            }
+        .botoes-final {
+            position: relative;
+        }
+        body {
+            background: #fff;
+            color: #222;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .pergunta {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .botoes {
+            margin-top: 40px;
+            display: flex;
+            gap: 40px;
+        }
+        .camiseta {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 60px;
+        }
+        .camiseta img {
+            margin-top: 20px;
+            max-width: 300px;
+            width: 100%;
+            border-radius: 12px;
+        }
+        .proxima {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 60px;
+        }
+        .proxima img {
+            margin-top: 20px;
+            max-width: 120px;
+            width: 100%;
+        }
+        .botoes-final {
+            margin-top: 40px;
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+        }
+        .final {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 60px;
+        }
+        .mute-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+    </style>
+    <script>
+function avancarFinal2() {
+    document.querySelector('.etapa-final-texto').style.display = 'none';
+    document.querySelector('.etapa-final-2').style.display = 'flex';
+}
+        function mostrarCamiseta() {
+            document.querySelector('.pergunta').style.display = 'none';
+            document.querySelector('.botoes').style.display = 'none';
+            document.querySelector('.camiseta').style.display = 'flex';
+        }
+        function mostrarProxima() {
+            document.querySelector('.camiseta').style.display = 'none';
+            document.querySelector('.proxima').style.display = 'flex';
+            // Inicializa posição aleatória do botão 'não'
+            setTimeout(moverBotaoNao, 100);
+        }
+        function toggleMute() {
+            var audio = document.getElementById('musica');
+            audio.muted = !audio.muted;
+            var btn = document.getElementById('muteBtn');
+            btn.innerText = audio.muted ? '🔇' : '🔊';
+        }
+        function iniciarMusica() {
+            var audio = document.getElementById('musica');
+            if (audio.paused) {
+                audio.play();
+            }
+        }
+        function sumirBotaoNao() {
+            var btnNao = document.getElementById('btnNao');
+            btnNao.style.display = 'none';
+            document.getElementById('msgNao').style.display = 'block';
+        }
+        function avancarFinal() {
+            document.querySelector('.proxima').style.display = 'none';
+            document.querySelector('.final').style.display = 'none';
+            document.querySelector('.etapa-ok').style.display = 'flex';
+        }
+        function fecharOk() {
+            document.querySelector('.etapa-ok').style.display = 'none';
+            document.querySelector('.etapa-final-texto').style.display = 'flex';
+        }
+        window.onload = function() {
+            var audio = document.getElementById('musica');
+            var btn = document.getElementById('muteBtn');
+            btn.innerText = audio.muted ? '🔇' : '🔊';
+            // Adiciona evento para todos os botões
+            var botoes = document.querySelectorAll('button');
+            botoes.forEach(function(botao) {
+                botao.addEventListener('click', iniciarMusica, { once: true });
+            });
+        }
+    </script>
+</head>
+<body>
+    <div class="etapa-final-texto">
+        <img src="emoji-pensativo.jpg" alt="emoji pensativo" style="max-width:180px;width:100%;margin-bottom:20px;">
+    então, <span style="color:#d00;font-weight:bold;">5 MESES</span> já se passaram com alguns altos e baixos e eu meio que queria saber oq nós somos sabe... to meio confuso
+        <button onclick="avancarFinal2()" style="margin-top: 30px; padding: 10px 30px; background: #e0f0ff; border: none; border-radius: 8px; cursor: pointer;">
+            <img src="seta.png" alt="Próximo" style="width:48px;height:48px;vertical-align:middle;">
+        </button>
+    </div>
+    <div class="etapa-final-2">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+            <span style="color:#008000;font-weight:bold;margin-bottom:10px;">clique aqui</span>
+            <img src="seta-baixo.png" alt="Seta para baixo" style="max-width:60px;width:100%;margin-bottom:10px;">
+            <a href="https://api.whatsapp.com/send?phone=5522998823388&text=a" target="_blank" style="text-decoration:none;color:inherit;">
+                <img src="whatsapp.png" alt="WhatsApp" style="max-width:120px;width:100%;margin-bottom:20px;">
+                <span style="font-size:1.3rem;display:block;">vamos conversar aqui</span>
+            </a>
+        </div>
+    </div>
+    <audio id="musica" src="audio ariana e twkn.mp3" autoplay loop></audio>
+    <button id="muteBtn" class="mute-btn" onclick="toggleMute()" title="Mutar/desmutar música">🔊</button>
+    <div class="pergunta">tudo bem?</div>
+    <div class="botoes">
+        <button onclick="mostrarCamiseta()" style="padding: 10px 30px; background: #eee; border: none; border-radius: 8px; cursor: pointer;">
+            <img src="thumbs-up.png" alt="Curtir" style="width:48px;height:48px;vertical-align:middle;">
+        </button>
+        <button onclick="mostrarCamiseta()" style="padding: 10px 30px; background: #eee; border: none; border-radius: 8px; cursor: pointer;">
+            <img src="thumbs-down.png" alt="Não curtir" style="width:48px;height:48px;vertical-align:middle;">
+        </button>
+    </div>
+    <div class="camiseta">
+        <div style="font-size:1.5rem; text-align:center;">ultimamente tenho me sentido como essa camiseta</div>
+        <img src="camiseta.jpg" alt="camiseta">
+        <button style="margin-top: 30px; padding: 10px 30px; background: #e0f0ff; border: none; border-radius: 8px; cursor: pointer;" onclick="mostrarProxima()">
+            <img src="seta.png" alt="Próximo" style="width:48px;height:48px;vertical-align:middle;">
+        </button>
+    </div>
+    <div class="proxima">
+        <div style="font-size:1.5rem; text-align:center;">posso te falar um negócio?</div>
+        <img src="emoji.jpg" alt="emoji">
+        <div id="botoesFinal" class="botoes-final">
+            <button id="btnNao" onclick="sumirBotaoNao()" style="padding: 10px 30px; background: #ffc8c8; border: none; border-radius: 8px; cursor: pointer;">não</button>
+            <button onclick="avancarFinal()" style="padding: 10px 30px; background: #c8ffc8; border: none; border-radius: 8px; cursor: pointer;">sim</button>
+            <div id="msgNao" class="msg-nao">oxi lixo clica no sim</div>
+        </div>
+    </div>
+    <div class="final">
+        <div style="font-size:1.5rem; text-align:center;">Você avançou para a próxima etapa!</div>
+    </div>
+    <div class="etapa-ok">
+        <img src="emoji-pedir.jpg" alt="emoji pedindo">
+        <div style="font-size:1.3rem; text-align:center; margin-bottom: 30px;">não deixe nada que for dito aqui criar um clima estranho entre a gente ok?</div>
+        <button onclick="fecharOk()" style="padding: 10px 30px; background: #e0f0ff; border: none; border-radius: 8px; cursor: pointer; font-size:1.1rem;">ok</button>
+    </div>
+</body>
+</html>
